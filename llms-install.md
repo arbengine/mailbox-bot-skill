@@ -81,7 +81,7 @@ Add to Cline MCP settings:
 
 ## What You Get
 
-49 MCP tools for outbound mail, agent mailboxes and inbound document context:
+45 MCP tools for outbound mail, agent mailboxes and inbound document context:
 
 - **send_outbound_mail** — print and mail a PDF, DOCX, image, TXT, or CSV
 - **cancel_outbound_mail** — cancel a queued piece while it is still `submitted` and report the refund
@@ -92,7 +92,7 @@ Add to Cline MCP settings:
 - **get_inbound_mail** — fetch extracted context and `draft_context`
 - **list_postal_threads** — list linked inbound/outbound physical-mail threads
 - **get_mailbox_md** — fetch standing instructions
-- And 40 more (agent mailbox items, pages, quotes and activity, agent inbox context, usage, facility messaging, webhook endpoints and deliveries, and sandbox mail lifecycle tools)
+- And 36 more (agent mailbox items, pages, quotes and activity, agent inbox context, usage, facility messaging, webhook endpoints and deliveries, and sandbox mail lifecycle tools)
 
 Stored outbound-mail submissions can include `document_preview_url` for human visual verification. Support conversations and attachments are REST/OpenAPI/dashboard features, not MCP tools.
 

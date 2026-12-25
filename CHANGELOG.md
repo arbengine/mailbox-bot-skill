@@ -1,5 +1,10 @@
 # Changelog
 
+## [5.3.12] - 2026-12-24
+
+### Changed
+- The batch mail and postcards reference is back as it was in 5.3.10. New batches still answer 409 `BATCH_PAUSED` for now
+
 ## [5.3.11] - 2026-12-24
 
 ### Changed
