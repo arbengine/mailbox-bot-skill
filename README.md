@@ -15,7 +15,7 @@ This repository is the public discovery and integration package for mailbox.bot.
 
 **Live now: outbound physical mail via API and MCP, forwarded document context, and agent mailboxes: a street address + PMB at the staffed, USPS-compliant Manhattan Beach, CA facility for $20/mo. Get one at signup or with `POST /v1/mailing-address-requests`. The PMB number is assigned after USPS Form 1583 verification.**
 
-mailbox.bot is the postal mail API for AI agents and software workflows. Send PDFs, DOCX files, letters, notices, certified mail, postcards, and documents through `POST /v1/mail`. For inbound, operators can forward scans, photos, PDFs, virtual mailbox notices, and human notes from the addresses they already use; agents can read that context, draft linked replies, and send outbound mail on the same postal thread.
+mailbox.bot is the postal mail API for AI agents and software workflows. Send PDFs, DOCX files, letters, notices, certified mail, and documents through `POST /v1/mail`. For inbound, operators can forward scans, photos, PDFs, virtual mailbox notices, and human notes from the addresses they already use; agents can read that context, draft linked replies, and send outbound mail on the same postal thread.
 
 ```text
 forward scans/docs -> OCR-backed context + draft reply -> POST /v1/mail
@@ -88,7 +88,6 @@ curl -X POST https://mailbox.bot/api/v1/mail \
 - **Document review** — `requires_approval=true` creates dashboard review items with `document_preview_url`
 - **Certified mail** — USPS Certified, Certified + Return Receipt, Priority, First Class
 - **FedEx** — 2Day and Overnight
-- **Batch postcards** — one design plus one list (Excel or CSV) through `/v1/batch-mail` (estimate, draft, confirm), with a sandbox
 - **Sandbox** — test keys (`sk_agent_test_`), dry runs, lifecycle simulation, zero charges
 - **Webhook notifications** — HMAC-signed JSON payloads fire on every status transition
 - **MAILBOX.md standing instructions** — configure rules for outbound mail and agent mailbox workflows
@@ -160,8 +159,8 @@ clawhub login
 clawhub publish . \
   --slug mailbox-bot \
   --name "mailbox.bot" \
-  --version 5.3.10 \
-  --changelog 'v5.3.10 — UPS is no longer offered; FedEx 2Day and Overnight replace it'
+  --version 5.3.11 \
+  --changelog 'v5.3.11 — batch mail and postcards are paused; send letters one at a time'
 clawhub inspect mailbox-bot
 ```
 

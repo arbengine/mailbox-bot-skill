@@ -1,5 +1,10 @@
 # Changelog
 
+## [5.3.11] - 2026-12-24
+
+### Changed
+- Batch mail and postcards are paused while they are reworked: new batches answer 409 `BATCH_PAUSED`. Send letters one at a time with `POST /v1/mail` or `send_outbound_mail`
+
 ## [5.3.10] - 2026-12-24
 
 ### Removed

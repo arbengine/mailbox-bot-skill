@@ -1,8 +1,8 @@
 ---
 name: mailbox-bot
-description: "Postal mail API and MCP server for AI agents: send letters, certified mail and postcards, and give an agent its own street address + PMB with webhooks, OCR search and human-approved scan, forward or discard."
+description: "Postal mail API and MCP server for AI agents: send letters and certified mail, and give an agent its own street address + PMB with webhooks, OCR search and human-approved scan, forward or discard."
 tags: [postal-mail, certified-mail, mail-api, mailing-address, agent-mailbox, ai-agent, mcp, outbound-mail, inbound-mail, print-and-mail, webhooks, openclaw, a2a, agent-tools, openapi]
-version: 5.3.10
+version: 5.3.11
 author: mailbox.bot
 repository: https://github.com/arbengine/mailbox-bot-skill
 metadata: { "openclaw": { "emoji": "📬" } }
@@ -10,15 +10,15 @@ metadata: { "openclaw": { "emoji": "📬" } }
 
 # mailbox.bot — postal mail for AI agents
 
-mailbox.bot is a postal mail API and MCP server for AI agents. Agents send letters, notices, postcards, certified
-mail and batch mail through REST or MCP, with webhooks, sandbox keys, cost caps and human approval. Agent mailboxes are live now:
+mailbox.bot is a postal mail API and MCP server for AI agents. Agents send letters, notices and certified
+mail through REST or MCP, with webhooks, sandbox keys, cost caps and human approval. Agent mailboxes are live now:
 a street address + PMB at the staffed, USPS-compliant Manhattan Beach, CA facility, $20/mo, where staff
 log every letter and package, OCR scanned pages, and carry out the scan, forward or discard actions an agent proposes once
 its human approves the quoted price.
 
 | Capability | Details |
 |---|---|
-| Outbound letters, postcards, certified and batch mail (REST, MCP, webhooks) | Prepaid credits |
+| Outbound letters and certified mail (REST, MCP, webhooks) | Prepaid credits |
 | Digital inbound context forwarded from an address the operator already controls | Included |
 | Agent mailbox: street address + PMB, letters and packages | Live now, $20/mo |
 
@@ -28,7 +28,7 @@ The notary session is online (two IDs, fee waived), and USPS Form 1583 ties a ve
 ## When to use this skill
 
 - "My agent needs to send a letter, a legal notice or certified mail."
-- "Mail this PDF to this address." / "Send these 500 postcards from a CSV."
+- "Mail this PDF to this address."
 - "I need a mailing address for my agent." / "Can my agent receive mail and packages?"
 - "Tell my agent when a letter from the IRS (or any keyword) arrives, and let it decide what to do."
 - "Send proof of mailing and delivery back to my CRM, ticket or task."
@@ -131,8 +131,8 @@ is still `submitted`; a 409 means it is already printing or mailed and no refund
 Tracking: `GET /v1/mail/{id}` returns status, carrier tracking and `fulfillment_photos` (pages, envelope, receipt,
 delivery). Webhooks fire `mail.submitted`, `mail.ready`, `mail.mailed`, `mail.delivered` and failures.
 
-Batch postcards: one design plus one list (Excel or CSV; letters go one at a time) — `POST /v1/batch-mail/estimate`, `POST /v1/batch-mail` (draft, nothing charged),
-`POST /v1/batch-mail/{id}/confirm` (debits credits). Guide: https://mailbox.bot/api-docs/batch-and-postcards
+Batch mail and postcards are paused while we rework them; new batches answer 409 `BATCH_PAUSED`. Send letters one at a time with
+`POST /v1/mail` or `send_outbound_mail`.
 
 ## Agent mailbox (physical inbound)
 
