@@ -1,5 +1,10 @@
 # Changelog
 
+## [5.3.10] - 2026-12-24
+
+### Removed
+- `ups_ground`, `ups_2day` and `ups_next_day` are no longer offered; use `fedex_2day` or `fedex_overnight`
+
 ## [5.3.9] - 2026-12-24
 
 ### Added

@@ -87,7 +87,7 @@ curl -X POST https://mailbox.bot/api/v1/mail \
 - **Postal threads** — `/v1/postal-threads*` ties inbound context and outbound events together
 - **Document review** — `requires_approval=true` creates dashboard review items with `document_preview_url`
 - **Certified mail** — USPS Certified, Certified + Return Receipt, Priority, First Class
-- **FedEx and UPS** — zone-based rates for overnight, 2-day, ground
+- **FedEx** — 2Day and Overnight
 - **Batch postcards** — one design plus one list (Excel or CSV) through `/v1/batch-mail` (estimate, draft, confirm), with a sandbox
 - **Sandbox** — test keys (`sk_agent_test_`), dry runs, lifecycle simulation, zero charges
 - **Webhook notifications** — HMAC-signed JSON payloads fire on every status transition
@@ -160,8 +160,8 @@ clawhub login
 clawhub publish . \
   --slug mailbox-bot \
   --name "mailbox.bot" \
-  --version 5.3.9 \
-  --changelog 'v5.3.9 — new prices: Certified $10.00, Certified + return receipt $14.00, Priority $15.00, FedEx 2Day from $18.00, Overnight from $55.00; new: Priority Mail Express and mail to other countries'
+  --version 5.3.10 \
+  --changelog 'v5.3.10 — UPS is no longer offered; FedEx 2Day and Overnight replace it'
 clawhub inspect mailbox-bot
 ```
 

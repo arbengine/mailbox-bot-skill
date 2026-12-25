@@ -2,7 +2,7 @@
 name: mailbox-bot
 description: "Postal mail API and MCP server for AI agents: send letters, certified mail and postcards, and give an agent its own street address + PMB with webhooks, OCR search and human-approved scan, forward or discard."
 tags: [postal-mail, certified-mail, mail-api, mailing-address, agent-mailbox, ai-agent, mcp, outbound-mail, inbound-mail, print-and-mail, webhooks, openclaw, a2a, agent-tools, openapi]
-version: 5.3.9
+version: 5.3.10
 author: mailbox.bot
 repository: https://github.com/arbengine/mailbox-bot-skill
 metadata: { "openclaw": { "emoji": "📬" } }
@@ -111,9 +111,8 @@ Mail classes (do not infer speed, tracking or proof from a name; use `dry_run` a
   tracking number), `international_flat` (unfolded, from $7.00, no tracking number), `international_registered`
   ($36.00, with a Registered Mail number) or `international_registered_return_receipt` ($44.00, a signed card mailed
   back). Papers only, up to 77 pages; a few countries are not available.
-- `ups_ground` — lower-cost private-carrier tracking.
-- `fedex_2day`, `ups_2day` — second business day. FedEx 2Day is from $18.00 for one page in every zone.
-- `fedex_overnight`, `ups_next_day` — next business day. FedEx Overnight is from $55.00 for one page, or $70.00 beyond
+- `fedex_2day` — second business day. FedEx 2Day is from $18.00 for one page in every zone.
+- `fedex_overnight` — next business day. FedEx Overnight is from $55.00 for one page, or $70.00 beyond
   FedEx zone 4.
 - `fedex_ground`, `fedex_express` — no longer offered; use `fedex_2day`. Existing integrations can still send them.
 - `delivery_signature` — optional signature on delivery for one letter (batch has none): FedEx classes `indirect` +$8.50, `direct` +$8.50, `adult` +$11.00 (21+ with ID); `priority` `direct` (USPS Signature Confirmation) +$5.00 or `adult` +$11.00; `certified`, `certified_return_receipt` and `certified_priority` `restricted` (USPS Restricted Delivery: only the addressee or their authorized agent signs) +$10.00. `first_class` has none. The fee shows as `cost_breakdown.delivery_signature_cents`.
