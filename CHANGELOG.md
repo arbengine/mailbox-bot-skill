@@ -1,5 +1,17 @@
 # Changelog
 
+## [5.3.9] - 2026-12-24
+
+### Added
+- `priority_express`: USPS Priority Mail Express, $45.00 for one page, PO Boxes included
+- Mail to other countries with `recipient_country`: `international_letter` $4.50, `international_flat` from $7.00, `international_registered` $36.00, `international_registered_return_receipt` $44.00
+
+### Changed
+- One-page prices: `certified` $10.00 (was $12.00), `certified_return_receipt` $14.00 (was $20.00), `priority` $15.00 (was $14.00). `certified_priority` stays $20.00
+- FedEx 2Day is from $18.00 in every zone; FedEx Overnight is from $55.00, or $70.00 beyond FedEx zone 4
+- FedEx indirect signature is $8.50 (was $8.00)
+- `fedex_ground` and `fedex_express` are no longer offered; existing integrations can still send them
+
 ## [5.3.8] - 2026-12-14
 
 ### Changed
